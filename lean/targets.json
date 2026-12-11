@@ -24,6 +24,30 @@
           "value": "确定固定最大允许取数时，所有堆大小与规则集上的玩家累计收益变化的精确极值，从而量化两种对称决胜约定可能产生的最大影响。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is excluded as a largest move. Heap zero and every heap below the smallest move yield two zero payoffs. The finite branch includes a zero maximum, and the unbounded branch uses strict threshold exceedance.",
+        "correspondence": {
+          "conclusion": "For every positive largest move, the computable response must give the exact attained maximum and its universal bound, or establish witnesses exceeding every natural threshold.",
+          "correspondence": "A duplicate-free list with its largest element present encodes the ruleset, ordered candidate pairs encode the mover-relative outcome, and absolute individual payoff changes are the attainable natural values.",
+          "definitions": "The payoff recurrence in Definition Two uses legal removals, a terminal zero pair, role reversal and a secondary choice using the other player’s payoff. Section One defines the signed individual discrepancy.",
+          "hypotheses": "The natural heap is arbitrary. Each positive largest move fixes the maximum within a finite nonempty ruleset of positive moves, and the same ruleset and heap are used for both convention profiles.",
+          "reviewer": "site-review-roCBY6hr8jVcYL-0uGq6EhEPGcZiW1F9aI-j6QMSCAw",
+          "scope": "This independent extremal question is the first numbered problem of Section Six. The optional natural output and computability condition are the chosen formal interpretation of determining its exact function.",
+          "source_statement": "Section Six, page twelve, Problem One asks for the greatest possible absolute individual payoff change between both symmetric conventions as a function of the largest move."
+        },
+        "dependencies": "The frozen file imports Mathlib and defines the outcome tabulation and extremal specification internally. The paper supplies the mathematical model and the question. No separate upper bound or periodicity result is assumed.",
+        "domains": "Moves are positive integers, heaps are nonnegative integers and payoffs and discrepancy magnitudes are natural numbers. The existential witness may select either of the two player coordinates.",
+        "evidence": {
+          "audit_sha256": "949cd52c61b948514692c39a7903dec21fb051b39f1694b9f92db0dd82a8f413",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4b4d529fae3b4ceb467ff756a05dd10aff08ba9bd5471f8b3608c07ca35a2a18"
+        },
+        "nonvacuity": "For every positive largest move a singleton ruleset with heap zero attains zero. Finite answers must be attained and upper-bound all legal discrepancies, while every unboundedness threshold requires an actual witness.",
+        "preparer": "site-publication-3c74b63a80408f45b9ba7a1f4307f2b6ed46deee",
+        "reviewer": "site-review-roCBY6hr8jVcYL-0uGq6EhEPGcZiW1F9aI-j6QMSCAw",
+        "source_sha256": "e46e5af08fb7efcac34accd457fbc9e009d9ad153ccad631ab387ef26855290f",
+        "target_digest": "1a82bd1cb6e4ce83e0b8147f69c8e56899e23cd0346b075631f65ece3d6dc4c5"
+      },
       "source": {
         "authors": [
           "Anjali Bhagat",
@@ -37,7 +61,7 @@
         "revision": "3c74b63a80408f45b9ba7a1f4307f2b6ed46deee",
         "sha256": "e46e5af08fb7efcac34accd457fbc9e009d9ad153ccad631ab387ef26855290f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1a82bd1cb6e4ce83e0b8147f69c8e56899e23cd0346b075631f65ece3d6dc4c5"
     }
   }

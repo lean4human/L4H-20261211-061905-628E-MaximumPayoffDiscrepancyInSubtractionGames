@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A heap may be zero. A largest move of zero lies outside the domain under review.",
+      "clause": "ruleset-and-heap-domain",
+      "conclusion": "Every source ruleset has such a list representation, and every permitted list describes a source ruleset.",
+      "definitions": "A duplicate-free list represents a finite set of positive moves. Membership of the largest move makes the list nonempty and fixes its maximum.",
+      "dependencies": "This domain uses natural numbers, finite lists, list membership and the absence of duplicate entries.",
+      "hypotheses": "Every move in the list must be strictly positive and at most the specified largest move.",
+      "nonvacuity": "For each positive largest move the singleton list containing that move satisfies every list condition.",
+      "quantifiers": "For every positive largest move, attainable discrepancies range over all permitted lists and every natural heap.",
+      "scope_and_credit": "The game domain comes from the introduction and Definition Two. The fixed maximum comes from Section Six, Problem One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each symmetric profile is fixed by swapping the two convention entries after any move.",
+      "clause": "symmetric-conventions",
+      "conclusion": "The two equal-entry pairs represent both players friendly and both players antagonistic, respectively.",
+      "definitions": "A Boolean pair lists the convention of the mover first. False indicates friendly play and true indicates antagonistic play.",
+      "dependencies": "Swapping the entries implements the dual convention of Definition Two in mover-relative order.",
+      "hypotheses": "Every comparison uses the same ruleset and starting heap with the two symmetric profiles.",
+      "nonvacuity": "The two compared profiles are distinct and can be evaluated on any legal ruleset and heap.",
+      "quantifiers": "Both players commit to their common convention throughout play for each of the two compared outcomes.",
+      "scope_and_credit": "Section Two distinguishes four profiles. Problem One explicitly selects the two symmetric profiles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every heap strictly below the minimum move is terminal. A move exactly equal to the heap is legal.",
+      "clause": "terminal-outcome",
+      "conclusion": "Both players obtain zero additional tokens when play terminates before any move from that heap.",
+      "definitions": "The legal-move filter uses positive moves at most the current heap, and the candidate list inherits its emptiness.",
+      "dependencies": "The empty branch of the candidate selector provides terminal zero. Its singleton branch returns the only candidate.",
+      "hypotheses": "The terminal clause applies whenever no ruleset member fits into the current heap.",
+      "nonvacuity": "The heap of size zero is terminal for each ruleset with positive moves.",
+      "quantifiers": "At every heap and for either convention, an empty collection of legal moves yields the zero payoff pair.",
+      "scope_and_credit": "The terminal condition is part of Definition Two on page four, with page three also displaying the zero heap.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When a move uses the entire heap, its continuation is the stored outcome at heap zero.",
+      "clause": "backward-induction",
+      "conclusion": "The current mover receives the removed tokens plus the continuation second payoff, and the other player gets its first payoff.",
+      "definitions": "The prior row is indexed by the heap after subtraction and read in the dual convention.",
+      "dependencies": "Tabulation appends a row after all smaller heaps are available, with lookups using the already computed four profile entries.",
+      "hypotheses": "A legal move is positive and fits the current heap, so the continuation index is a strictly smaller natural heap.",
+      "nonvacuity": "The candidate list has an entry whenever a legal subtraction exists, including a move that exhausts the heap.",
+      "quantifiers": "The recurrence generates a payoff candidate for each positive allowable move at every heap with a legal move.",
+      "scope_and_credit": "The candidate pair is the symmetric specialization of Definition Two on pages four and five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ties on both payoff coordinates leave the payoff pair unchanged under either choice of move.",
+      "clause": "payoff-priority-and-ties",
+      "conclusion": "Folding this preference over the nonempty candidate list gives the ordered payoff prescribed by backward induction.",
+      "definitions": "The first payoff belongs to the mover. At a first-coordinate tie the mover profile selects a minimum or maximum second payoff.",
+      "dependencies": "The pairwise choice uses ordinary natural number comparisons, and the selector recursively applies it to the remaining entries.",
+      "hypotheses": "The secondary comparison is reached only when neither candidate has a strictly greater first payoff.",
+      "nonvacuity": "A one-element list selects its candidate, and a list with more entries admits an extremal first payoff and a secondary optimum.",
+      "quantifiers": "The selection compares all legal candidates, always prioritizing the first coordinate before comparing the second.",
+      "scope_and_credit": "Definition Two and its footnote Three specify the tie-breaking optimization and equality of outcome pairs in residual ties.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal payoffs give zero. A strict increase and a strict decrease both yield positive absolute discrepancies.",
+      "clause": "individual-absolute-discrepancy",
+      "conclusion": "The disjunction compares like coordinates and yields the magnitude of one individual payoff change.",
+      "definitions": "The signed change is antagonistic payoff minus friendly payoff. The sum of natural truncated differences equals its absolute value.",
+      "dependencies": "The calculation uses the natural absolute difference of two values returned by the outcome table.",
+      "hypotheses": "Both payoff vectors use the same starting order, ruleset and heap, with both players switching convention.",
+      "nonvacuity": "The zero heap supplies a common payoff pair of zeros, so zero belongs to every positive-maximum discrepancy set.",
+      "quantifiers": "At a common ruleset and heap, either the first or the second payoff coordinate may witness an attainable discrepancy.",
+      "scope_and_credit": "Section One, subsection One dot One defines the signed difference. Problem One expressly asks for its absolute value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the values are bounded, natural discreteness gives a maximum. The target also covers an unbounded set.",
+      "clause": "fixed-maximum-extremum",
+      "conclusion": "The target asks for the extremum of the full set of individual magnitudes at each fixed largest move.",
+      "definitions": "The attainable-discrepancy predicate is the membership condition of the set whose supremum the source asks to determine.",
+      "dependencies": "The attainable predicate feeds the attained maximum branch and the unbounded branch of the same answer function.",
+      "hypotheses": "The largest move is included and bounds each move from above. No bound on heap sizes or on the number of moves beyond the domain is imposed.",
+      "nonvacuity": "For a positive largest move the singleton ruleset at heap zero witnesses that the supremum is over a nonempty set.",
+      "quantifiers": "For each positive largest move the discrepancy set ranges over all rulesets with that maximum, all natural heaps, and both players.",
+      "scope_and_credit": "The exact extremum is Problem One in Section Six. Its neighboring boundedness conjecture supplies no hypothesis to the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The answer value at zero is unconstrained by the correctness guard, so this excluded input has no mathematical effect.",
+      "clause": "computable-answer",
+      "conclusion": "Every allowed input must receive a result satisfying the entire corresponding finite or unbounded specification.",
+      "definitions": "An optional natural value carries either the proposed finite value or the marker that identifies an unbounded discrepancy set.",
+      "dependencies": "The formulation uses Mathlib computability for a natural input and optional natural output, with the target defining correctness.",
+      "hypotheses": "The correctness guard requires a positive largest move and the answer function must be computable.",
+      "nonvacuity": "The function obligation includes correctness on infinitely many positive inputs, beginning with a legal largest move of one.",
+      "quantifiers": "One total computable function serves all natural inputs, with its correctness required at every positive largest move.",
+      "scope_and_credit": "This effectiveness condition is the frozen formal answer format chosen to express determination. The paper asks for the extremal function in words.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A finite result of zero is valid precisely when every attainable discrepancy is zero.",
+      "clause": "finite-answer",
+      "conclusion": "The returned number belongs to the attainable set and bounds it above, so it is its exact maximum.",
+      "definitions": "Membership in the attainable set expands to a legal ruleset, an arbitrary heap and either individual payoff coordinate.",
+      "dependencies": "The finite branch uses the attainable-discrepancy predicate for both the witness and the universal inequality.",
+      "hypotheses": "This branch applies when the answer function returns a natural value for the fixed positive largest move.",
+      "nonvacuity": "Requiring the value itself to be attainable prevents a loose upper bound from qualifying as an answer.",
+      "quantifiers": "For each positive largest move receiving a finite value, existence of an attaining instance precedes a bound over every attainable discrepancy.",
+      "scope_and_credit": "This branch expresses an exact finite answer to Problem One and retains the source question’s full ruleset scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict inequality excludes a largest value equal to the threshold, even for a threshold of zero.",
+      "clause": "unbounded-answer",
+      "conclusion": "Witnesses may vary with the threshold, and their sizes rule out every finite upper bound.",
+      "definitions": "The marker for infinity is expressed by unboundedness in the natural discrepancy values.",
+      "dependencies": "The unbounded branch uses the same two-coordinate attainable-discrepancy predicate and natural order as the finite branch.",
+      "hypotheses": "This branch applies when the answer returns the unboundedness marker at the fixed positive largest move.",
+      "nonvacuity": "Every witness must come from the allowed ruleset and heap domain and have a magnitude exceeding the given threshold.",
+      "quantifiers": "For each natural threshold there must exist an attainable discrepancy strictly above it for the same positive largest move.",
+      "scope_and_credit": "The paper presents boundedness as Conjecture Seventeen and asks the extremal question separately. The frozen answer admits unboundedness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4b4d529fae3b4ceb467ff756a05dd10aff08ba9bd5471f8b3608c07ca35a2a18",
+  "repository": "lean4human/L4H-20261211-061905-628E-MaximumPayoffDiscrepancyInSubtractionGames",
+  "reviewer_operation": "site-review-roCBY6hr8jVcYL-0uGq6EhEPGcZiW1F9aI-j6QMSCAw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The published question addresses the absolute individual discrepancy over the two symmetric conventions at a fixed largest subtraction. The frozen statement keeps all positive maxima, all permitted rulesets, all nonnegative heaps, both coordinates, the ordered outcome recurrence and its tie rules, and both alternatives for an exact extremum. The total effective determination is identified as the frozen manuscript’s formal answer format. The paper gives no predetermined answer and the target assumes neither boundedness nor periodicity.",
+  "source_digest": "e46e5af08fb7efcac34accd457fbc9e009d9ad153ccad631ab387ef26855290f",
+  "target_id": "proposition"
+}

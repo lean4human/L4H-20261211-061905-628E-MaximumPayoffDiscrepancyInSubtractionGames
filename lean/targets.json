@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-061905-628E-MaximumPayoffDiscrepancyInSubtractionGames",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $m$, determine how large the absolute payoff discrepancy can be when both players switch from friendly tie-breaking to antagonistic tie-breaking, among all subtraction sets whose largest element equals $m$.\n\nWrite $o_X(h)=(o_X^1(h),o_X^2(h))$ for the pair of cumulative payoffs under convention $X$, with the starting player first, and define\n$$\\delta_S^i(h)=o_{\\mathrm{AvA}}^i(h)-o_{\\mathrm{FvF}}^i(h)\\qquad(i\\in\\{1,2\\}).$$\nDetermine the extremal function\n$$D(m)=\\sup\\{\\lvert\\delta_S^i(h)\\rvert : S\\subseteq\\{1,\\ldots,m\\},\\ m\\in S,\\ h\\in\\mathbb{N}_0,\\ i\\in\\{1,2\\}\\},$$\nallowing the value $+\\infty$.\n\nFor the formal solution, give a computable function determining $D(m)$ for every $m\\geq 1$, with proof of its correctness. The function returns a nonnegative integer in the finite case and an unboundedness marker in the infinite case. A finite answer $b$ must bound every discrepancy in the displayed set and be attained by some permitted ruleset, heap and player. An infinite answer must establish that for every $B\\in\\mathbb{N}_0$ there is a permitted ruleset, heap and player with discrepancy greater than $B$.",
+          "title": "Maximum payoff discrepancy between friendly and antagonistic subtraction games",
+          "value": "Determine the exact extremal change in individual cumulative utility across all heap sizes and all rulesets with a fixed largest allowed move. An answer measures the strongest possible effect of the two symmetric tie-breaking conventions."
+        },
+        "zh": {
+          "statement": "对每个正整数 $m$，考察最大元素恰为 $m$ 的所有减法集。当双方都从友善决胜改为对抗决胜时，求任一玩家的收益差绝对值所能达到的大小。\n\n记 $o_X(h)=(o_X^1(h),o_X^2(h))$ 为约定 $X$ 下的累计收益对，第一坐标对应先手，并定义\n$$\\delta_S^i(h)=o_{\\mathrm{AvA}}^i(h)-o_{\\mathrm{FvF}}^i(h)\\qquad(i\\in\\{1,2\\}).$$\n确定极值函数\n$$D(m)=\\sup\\{\\lvert\\delta_S^i(h)\\rvert : S\\subseteq\\{1,\\ldots,m\\},\\ m\\in S,\\ h\\in\\mathbb{N}_0,\\ i\\in\\{1,2\\}\\},$$\n允许取值 $+\\infty$。\n\n形式化解答须给出一个可计算函数，确定每个 $m\\geq 1$ 的 $D(m)$，并证明其正确性。有限情形返回非负整数，无界情形返回无界标记。若答案为有限值 $b$，则它必须是上述集合中每个收益差绝对值的上界，并由某个允许的减法集、堆大小和玩家达到。若答案为无穷大，则须证明对每个 $B\\in\\mathbb{N}_0$，均存在允许的减法集、堆大小和玩家，使收益差绝对值大于 $B$。",
+          "title": "友善与对抗减法游戏收益差的最大值",
+          "value": "确定固定最大允许取数时，所有堆大小与规则集上的玩家累计收益变化的精确极值，从而量化两种对称决胜约定可能产生的最大影响。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anjali Bhagat",
+          "Tanmay Kulkarni",
+          "Urban Larsson",
+          "Divya Murali"
+        ],
+        "locator": "Section Six, page twelve, Problem One. The discrepancy is defined in Section One, subsection One dot One, page three, and the outcome function is Definition Two on pages four and five.",
+        "path": "README.md",
+        "prior_credit": "The four authors state this extremal question as Problem One in the second version of the cited work. Their Definition Two and their individual discrepancy definition specify the payoff model. The finite-list outcome recurrence uses the same mover-relative conventions as the existing formal certificate for Conjecture Four. The supplied fixed materials provide counterexamples for other questions and contain no complete determination of the extremal function. The target expresses determination by a computable answer capable of reporting a finite attained maximum or unboundedness. The source asks for the discrepancy as a function of the largest move and does not prescribe an answer representation. The computable function is the formal response format for the exact-value question.",
+        "revision": "3c74b63a80408f45b9ba7a1f4307f2b6ed46deee",
+        "sha256": "e46e5af08fb7efcac34accd457fbc9e009d9ad153ccad631ab387ef26855290f"
+      },
+      "state": "preparing",
+      "target_digest": "1a82bd1cb6e4ce83e0b8147f69c8e56899e23cd0346b075631f65ece3d6dc4c5"
+    }
+  }
 }
